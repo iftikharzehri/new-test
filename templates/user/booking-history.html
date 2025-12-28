@@ -1,0 +1,92 @@
+{%extends "user/base.html"%}
+{% block title%} BOOKING HISTORY - TMS {% endblock %}
+   {% block body %}
+
+
+
+                    <!-- Start Content-->
+                    <div class="container-fluid">
+
+                        <!-- start page title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box">
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboard</a></li>
+                                            <li class="breadcrumb-item active">My Bookings</li>
+                                        </ol>
+                                    </div>
+                                    <h4 class="page-title">My Bookings</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end page title -->
+
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+
+
+                                    <div class="tab-content">
+                                            <div class="tab-pane show active" id="basic-datatable-preview">
+                                                <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+                                                    <thead>
+                                                        <tr>
+                                                            <th hidden>S#</th>
+                                                            <th>BOOKING ID</th>
+                                                            <th>PACKAGE NAME</th>
+                                                            <th>LOCATION</th>
+                                                            <th>PRICE</th>
+                                                            <th>DATE</th>
+                                                            <th>MESSAGE</th>
+
+                                                            <th>STATUS</th>
+                                                            </tr>
+                                                    </thead>
+
+
+                                                    <tbody>
+                                                      {% for b in b%}
+                                                        <tr>
+                                                          <td hidden>{{loop.index}}</td>
+                                                            <td>BK#-{{b.Tblbooking.BookingId}}</td>
+                                                            <td>{{b.Tbltourpackages.PackageName}}</td>
+                                                            <td>{{b.Tbltourpackages.PackageLocation}}</td>
+                                                            <td>{{b.Tbltourpackages.PackagePrice}}</td>
+                                                            <td>{{b.Tblbooking.RegDate}}</td>
+                                                            <td>{{b.Tblbooking.Comment}}</td>
+
+                                                            <td> <h3>
+                                                              {% if b.Tblbooking.status==1%}
+                                                              <span class="badge bg-success">Approved</span>
+                                                              {% elif b.Tblbooking.status==2%}
+                                                              <span class="badge bg-danger">Disapproved</span>
+                                                              {%else%}
+
+                                                              <span class="badge bg-warning">Pending</span>
+                                                            </h3> {%endif%}</td>
+
+
+
+                                                        </tr>{% endfor%}
+
+                                                    </tbody>
+                                                </table>
+                                            </div> <!-- end preview-->
+                                        </div> <!-- end tab-content-->
+
+                                    </div> <!-- end card body-->
+                                </div> <!-- end card -->
+                            </div><!-- end col-->
+                        </div>
+                        <!-- end row-->
+
+                    </div> <!-- container -->
+
+                </div> <!-- content -->
+
+
+                {% endblock %}
